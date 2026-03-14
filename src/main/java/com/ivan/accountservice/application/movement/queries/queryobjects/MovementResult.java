@@ -1,0 +1,15 @@
+package com.ivan.accountservice.application.movement.queries.queryobjects;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+public record MovementResult(
+        UUID movementId,
+        UUID accountId,
+        LocalDateTime date,
+        String movementType,
+        BigDecimal value,
+        BigDecimal balance
+) {
+}
