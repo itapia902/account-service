@@ -22,7 +22,6 @@ public class UpdateAccountCommandHandler {
     public void handle(UpdateAccountCommand command) {
         try {
             var account = accountRepository.findById(AccountId.from(command.accountId()));
-
             if (account.isEmpty()) {
                 throw new IllegalArgumentException(AccountError.ACCOUNT_NOT_FOUND);
             }

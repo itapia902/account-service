@@ -71,7 +71,7 @@ public class MovementController {
 
         createMovementCommandHandler.handle(command);
 
-        return ResponseEntity.status(HttpStatus.CREATED).body("Movement created successfully");
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
     @PutMapping
@@ -85,14 +85,14 @@ public class MovementController {
 
         updateMovementCommandHandler.handle(command);
 
-        return ResponseEntity.ok("Movement updated successfully");
+        return ResponseEntity.ok().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteMovement(@PathVariable UUID id) {
         DeleteMovementCommand command = new DeleteMovementCommand(id);
         deleteMovementCommandHandler.handle(command);
-        return ResponseEntity.ok("Movement deleted successfully");
+        return ResponseEntity.ok().build();
     }
 
     @GetMapping("/{id}")
